@@ -616,7 +616,9 @@ var FQApp = (function () {
       var h = signed.headers;
       h['User-Agent'] = UA; h['x-ss-dp'] = '1967'; h['lc'] = '101';
       h['Cookie'] = 'store-region=; store-region-src=; install_id=' + d.install_id + '; ttreq=';
-      h['Accept-Encoding'] = 'gzip';
+      // Legado/OkHttp does NOT transparently gunzip when the caller sets
+      // Accept-Encoding itself, so ask the server for an uncompressed body.
+      h['Accept-Encoding'] = 'identity';
       h['x-reading-request'] = String(ticket) + '-' + String(Math.floor(Math.random() * 2147483647));
       var url = 'https://api5-normal-sinfonlinea.fqnovel.com' + path + '?' + signed.query;
       var res = parseResponse(H.request(url, body, h), '番茄 App 接口');
